@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Student Marks</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .navbar {
+            background: #243b55;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #3498db;
+            padding: 10px 16px;
+            border-radius: 5px;
+        }
+
+        .container {
+            width: 95%;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 20px;
+        }
+
+        .heading h2 {
+            color: #243b55;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .table-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        td {
+            padding: 13px 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8faff;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .pass {
+            background: #d4edda;
+            color: #155724;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .update-btn {
+            background: #f39c12;
+            color: white;
+            padding: 7px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 7px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .empty {
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .container {
+                width: 98%;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Student Management System</h2>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+    </div>
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>Student Academic Marks</h2>
+            <p>View, update and delete student examination records.</p>
+        </div>
+
+        <div class="table-card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Exam Name</th>
+                        <th>Marks Obtained</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                        <th>Result</th>
+                        <th>Exam Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in marks_records %}
+
+                    <tr>
+                        <td>{{ record.id }}</td>
+
+                        <td>{{ record.student.name }}</td>
+
+                        <td>{{ record.subject }}</td>
+
+                        <td>{{ record.exam_name }}</td>
+
+                        <td>{{ record.marks_obtained }}</td>
+
+                        <td>{{ record.total_marks }}</td>
+
+                        <td>
+                            <span class="percentage">
+                                {{ record.percentage|floatformat:2 }}%
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if record.result == 'Pass' %}
+                                <span class="pass">Pass</span>
+                            {% elif record.result == 'Fail' %}
+                                <span class="fail">Fail</span>
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.exam_date }}</td>
+
+                        <td>
+                            <a href="{% url 'update_marks' record.id %}"
+                               class="update-btn">
+                                Update
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'delete_marks' record.id %}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this record?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="10" class="empty">
+                            No student marks records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <a href="{% url 'add_marks' %}" class="add-btn">
+            + Add Student Marks
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student Marks</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #1d4ed8;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+
+        .form-header h1 {
+            color: #1e3a8a;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Form Layout */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            width: 100%;
+            background: white;
+            color: #334155;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 6px;
+            border: none;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #1e40af;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 20px;
+                gap: 12px;
+            }
+
+            .navbar h2 {
+                font-size: 17px;
+            }
+
+            .navbar a {
+                font-size: 12px;
+                padding: 9px 12px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <h2>Student Management System</h2>
+
+        <a href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <!-- Page Header -->
+
+            <div class="form-header">
+
+                <h1>Add Student Marks</h1>
+
+                <p>Enter student examination details and marks below.</p>
+
+            </div>
+
+
+            <!-- Marks Form -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+
+                    <!-- Select Student -->
+
+                    <div class="form-group full-width">
+
+                        <label>Select Student</label>
+
+                        <select name="student" required>
+
+                            <option value="">-- Select Student --</option>
+
+                            {% for student in students %}
+
+                                <option value="{{ student.id }}">
+                                    {{ student.name }}
+                                </option>
+
+                            {% empty %}
+
+                                <option value="">No students available</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Subject -->
+
+                    <div class="form-group">
+
+                        <label>Subject</label>
+
+                        <input type="text"
+                               name="subject"
+                               placeholder="Enter subject name"
+                               required>
+
+                    </div>
+
+
+                    <!-- Exam Name -->
+
+                    <div class="form-group">
+
+                        <label>Exam Name</label>
+
+                        <input type="text"
+                               name="exam_name"
+                               placeholder="Enter exam name"
+                               required>
+
+                    </div>
+
+
+                    <!-- Marks Obtained -->
+
+                    <div class="form-group">
+
+                        <label>Marks Obtained</label>
+
+                        <input type="number"
+                               step="0.01"
+                               name="marks_obtained"
+                               placeholder="Enter marks obtained"
+                               min="0"
+                               required>
+
+                    </div>
+
+
+                    <!-- Total Marks -->
+
+                    <div class="form-group">
+
+                        <label>Total Marks</label>
+
+                        <input type="number"
+                               step="0.01"
+                               name="total_marks"
+                               placeholder="Enter total marks"
+                               min="0.01"
+                               required>
+
+                    </div>
+
+
+                    <!-- Exam Date -->
+
+                    <div class="form-group full-width">
+
+                        <label>Exam Date</label>
+
+                        <input type="date"
+                               name="exam_date"
+                               required>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <div class="buttons">
+
+                    <a href="{% url 'dashboard' %}" class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn save-btn">
+                        Save Marks
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
