@@ -150,3 +150,39 @@ http://127.0.0.1:8000/
 
 Developed as a Django Student Management System project.
 
+
+## Project Screenshots
+
+### 1. Home Page
+![Home Page](screenshots/home.png)
+
+### 2. Login Page
+![Login Page](screenshots/login.png)
+
+### 3. Student Registration
+![Student Registration](screenshots/register.png)
+
+### 4. Student Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 5. Add Student
+![Add Student](screenshots/add_student.png)
+
+### 6. View Students
+![View Students](screenshots/view_students.png)
+
+### 7. Update Students
+![Update Students](screenshots/update_students.png)
+
+### 8. Mark Attendance
+![Mark Attendance](screenshots/mark_attandance.png)
+
+### 9. View Attendance
+![View Attendance](screenshots/view_attadence.png)
+
+### 10. Add Student Marks
+![Add Marks](screenshots/add_marks.png)
+
+### 11. View Student Marks
+![View Marks](screenshots/view_marks.png)
+
