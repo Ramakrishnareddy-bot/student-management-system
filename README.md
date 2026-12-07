@@ -186,3 +186,12 @@ Developed as a Django Student Management System project.
 ### 11. View Student Marks
 ![View Marks](screenshots/view_marks.png)
 
+### 12. Super User – Add Student
+![Super User Adding Student](screenshots/super_user_adding_student.png)
+
+### 13. Super User – Attendance Access
+![Super User Attendance Access](screenshots/super_user_access_attandance.png)
+
+### 14. Super User – Marks Management Access
+![Super User Marks Management Access](screenshots/super_user_access_markschange.png)
+
